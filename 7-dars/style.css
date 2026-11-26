@@ -1,0 +1,72 @@
+   body{
+            margin: 0%;
+    }
+    #inp-text, #slt-text, #svg-rectangle {
+        vertical-align: middle;
+        height: 36px;
+        box-sizing: border-box;
+    }
+        #svg-rectangle {
+        width: 36px;
+    }
+
+    #svg-moon {
+        height: 20px;
+        width: 20px;
+        margin-left: -31px;
+        pointer-events: none;
+    }
+    .h1_todo{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 100px;
+    }
+    .inp-text{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .todo-inp{
+        display: flex;
+    }
+    .add-button{
+        border-radius: 50%;
+        padding: 8px;
+        bottom: 30px;
+        right: 230px;
+        position: fixed;
+        border: none;
+        background-color: #6c63ff;
+        cursor: pointer;
+    }
+    .add-icon{
+        font-size: 18px;
+        color: white;
+    }
+    .add-task-modal{
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+        max-width: 300px;
+        width: 100%;
+        background-color: white;
+        padding: 20px 25px;
+        border-radius: 10px;
+    }
+    .title-input-wrapper{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    .note-title{
+        font-size: 16px;
+        font-weight: 600;
+    }
+    .add-task-input{
+        width: 300px;
+    }
+    .modal-buttons-wrapper{
+        
+    }

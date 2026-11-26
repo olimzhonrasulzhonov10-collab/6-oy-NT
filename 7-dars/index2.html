@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #f7f7f7;
+            color: #252525;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding-top: 30px;
+            font-family: sans-serif;
+        }
+        .body-bg {
+            background-color: #252525;
+            color: #f7f7f7;
+        }
+        .main-text-night {
+            color: #f7f7f7;
+        }
+        .input-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 700px;
+        }
+        .input-card input {
+            flex: 1;
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid #6c63ff;
+            border-radius: 5px;
+            background: transparent;
+        }
+        .body-bg .input-card input {
+            border-color: #f7f7f7;
+        }
+        #note-type {
+            height: 36px;
+            padding: 0 10px;
+            background-color: #6c63ff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .oy {
+            width: 36px;
+            height: 36px;
+            background-color: #6c63ff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .note-cards {
+            width: 100%;
+            max-width: 500px;
+        }
+        .note-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(108, 99, 255, 0.4);
+        }
+        .note-card input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .note-card label {
+            flex: 1;
+            font-size: 18px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .note-card input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+        .note-card img {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .add__task__model{
+            width: 100%;
+            max-width: 400px;
+        }
+        .modal__buttons__wrapper{
+            display: flex;
+            justify-content: space-between;
+        }
+        .cancel__button{
+            padding: 4px 8px;
+            border: 2px solid #6c63ff;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="titel" class="main-text">TODO LIST</h1>
+    <div class="input-card">
+        <input type="text" placeholder="Search note...">
+        <select name="" id="note-type">
+            <option value="all">All</option>
+            <option value="complete">Complete</option>
+            <option value="incomplete">Incomplete</option>
+        </select>
+        <button class="oy" id="night-btn"><img src="./svg/Vector (1).svg"></button>
+    </div>
+    <div class="note-cards">
+        <div class="note-card">
+            <input type="checkbox">
+            <label class="main-text">Note #1</label>
+            <img src="./svg/Frame 6.svg" alt="">
+            <img src="./svg/trash-svgrepo-com 1.svg" alt="">
+        </div>
+    </div>
+        <div class="add__task__model">
+            <div class="title__input__wrappper">
+                <span class="note__title">NEW NOTE</span>
+                <input class="add__task__input" type="text" placeholder="Input your note. . . ">
+            </div>
+        </div>
+
+        <div>
+            <div class="modal__buttons__wrapper">
+                <button class="cancel__button">Cancel</button>
+                <button class="apply__button">Apply</button>
+            </div>
+        </div>
+    <script>
+        document.getElementById("night-btn").addEventListener("click", function () {
+            document.querySelector("body").classList.toggle("body-bg");
+            let matnlar = document.querySelectorAll(".main-text");
+            for (let matn of matnlar) matn.classList.toggle("main-text-night");
+            if (document.querySelector("body").classList.contains("body-bg")) {
+                document.getElementById("night-btn").innerHTML = '<img src="./assest/img/icons/light.svg" alt="">';
+            } else {
+                document.getElementById("night-btn").innerHTML = '<img src="./assest/img/icons/night.svg" alt="">';
+            }
+        });
+    </script>
+</body>
+</html>

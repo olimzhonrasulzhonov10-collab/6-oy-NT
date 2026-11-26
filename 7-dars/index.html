@@ -1,0 +1,37 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <h1 class="h1_todo">TO DO LIST</h1>
+        <div class="todo-inp">
+            <input type="text" id="inp-text" placeholder="Search note.......">
+            <select id="slt-text">
+                <option value="All">All</option>
+                <option value="white-theme">All</option>
+            </select>
+            <img id="svg-rectangle" src="./svg/Rectangle 11.png">
+            <i class="fa-solid fa-moon"></i>
+        </div>
+</body>
+<button class="add-button">
+    <i class="fa-solid fa-plus add-icon" ;"></i>
+</button>
+<div class="add-task-modal">
+    <div class="title-input-wrapper">
+        <span class="note-title"> NEW NOTE</span>
+        <input type="text" id="add-task-input" placeholder="Input your note.......">
+    </div>
+
+    <div class="modal-buttons-wrapper">
+        <button class="cancel-button">Cancel</button>
+        <button class="apply-button">Apply</button>
+    </div>
+
+</div>
+</html>
