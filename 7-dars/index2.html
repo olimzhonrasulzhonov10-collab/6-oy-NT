@@ -4,106 +4,135 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <style>
-        body {
-            background-color: #f7f7f7;
-            color: #252525;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            padding-top: 30px;
-            font-family: sans-serif;
-        }
-        .body-bg {
-            background-color: #252525;
-            color: #f7f7f7;
-        }
-        .main-text-night {
-            color: #f7f7f7;
-        }
-        .input-card {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-            max-width: 700px;
-        }
-        .input-card input {
-            flex: 1;
-            height: 36px;
-            padding: 0 12px;
-            border: 1px solid #6c63ff;
-            border-radius: 5px;
-            background: transparent;
-        }
-        .body-bg .input-card input {
-            border-color: #f7f7f7;
-        }
-        #note-type {
-            height: 36px;
-            padding: 0 10px;
-            background-color: #6c63ff;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .oy {
-            width: 36px;
-            height: 36px;
-            background-color: #6c63ff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .note-cards {
-            width: 100%;
-            max-width: 500px;
-        }
-        .note-card {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 15px 0;
-            border-bottom: 1px solid rgba(108, 99, 255, 0.4);
-        }
-        .note-card input {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-        }
-        .note-card label {
-            flex: 1;
-            font-size: 18px;
-            text-transform: uppercase;
-            cursor: pointer;
-        }
-        .note-card input[type="checkbox"]:checked + label {
-            text-decoration: line-through;
-            opacity: 0.5;
-        }
-        .note-card img {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-        }
-        .add__task__model{
-            width: 100%;
-            max-width: 400px;
-        }
-        .modal__buttons__wrapper{
-            display: flex;
-            justify-content: space-between;
-        }
-        .cancel__button{
-            padding: 4px 8px;
-            border: 2px solid #6c63ff;
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<style>
+body {
+    background-color: #f7f7f7;
+    color: #252525;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-top: 30px;
+    font-family: sans-serif;
+}
+.body-bg {
+    background-color: #252525;
+    color: #f7f7f7;
+}
+.main-text-night {
+    color: #f7f7f7;
+}
+.input-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 700px;
+}
+.input-card input {
+    flex: 1;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #6c63ff;
+    border-radius: 5px;
+    background: transparent;
+}
+.body-bg .input-card input {
+    border-color: #f7f7f7;
+}
+#note-type {
+    height: 36px;
+    padding: 0 10px;
+    background-color: #6c63ff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.oy {
+    width: 36px;
+    height: 36px;
+    background-color: #6c63ff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.note-cards {
+    width: 100%;
+    max-width: 500px;
+}
+.note-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(108, 99, 255, 0.4);
+}
+.note-card input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+.note-card label {
+    flex: 1;
+    font-size: 18px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.note-card input{
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+.note-card img {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+#add__task__model{
+    max-width: 400px;
+    height: 200px;
+    flex-direction: column;
+    background-color: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+
+}
+.add__task__input{
+    width: 200px;
+}
+.modal__buttons__wrapper{
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+.cancel__button{
+    padding: 4px 8px;
+    border: 2px solid #6c63ff;
+}
+#fixed-btn{
+    background-color: #6c63ff;
+    border: none;
+    color: white;
+    border-radius: 50%;
+    position: fixed;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    bottom: 30px;
+    right: 30px;
+
+}
+#fixed-btn img:last-child{
+    position: absolute;
+    top: 15px;
+    left: 17px;
+}
+</style>
 </head>
 <body>
     <h1 id="titel" class="main-text">TODO LIST</h1>
@@ -116,28 +145,81 @@
         </select>
         <button class="oy" id="night-btn"><img src="./svg/Vector (1).svg"></button>
     </div>
-    <div class="note-cards">
-        <div class="note-card">
-            <input type="checkbox">
-            <label class="main-text">Note #1</label>
-            <img src="./svg/Frame 6.svg" alt="">
-            <img src="./svg/trash-svgrepo-com 1.svg" alt="">
+    <div id="note-cards">
+       
+    </div>
+    <dialog id="add__task__model">
+        <div class="title__input__wrappper">
+            <span class="note__title">NEW NOTE</span>
+            <input class="add__task__input" type="text" placeholder="Input your note. . . ">
         </div>
     </div>
-        <div class="add__task__model">
-            <div class="title__input__wrappper">
-                <span class="note__title">NEW NOTE</span>
-                <input class="add__task__input" type="text" placeholder="Input your note. . . ">
-            </div>
-        </div>
 
-        <div>
-            <div class="modal__buttons__wrapper">
-                <button class="cancel__button">Cancel</button>
-                <button class="apply__button">Apply</button>
-            </div>
+    <div>
+        <div class="modal__buttons__wrapper">
+            <button class="cancel__button">Cancel</button>
+            <button class="apply__button">Apply</button>
         </div>
+    </div>
+    </dialog>
+<button id="fixed-btn">
+    <img src="./svg/Ellipse 3.png" alt="">
+    <img src="./svg/Vector.png" alt="plus">
+</button>
     <script>
+        let tasklar=[
+            {id: 1, nomi:"Uxlash"},
+            {id: 2, nomi : "Dars qilish"},
+            {id: 3, nomi:"Ovqatlanish"}
+        ]
+
+       function tasklarniKorsat(royxat) {
+        const container = document.getElementById("note-cards");
+        container.innerHTML = "";
+        for (let task of royxat) {
+            container.innerHTML += `
+                <div class="note-card">
+                    <input type="checkbox">
+                    <label class="main-text">${task.nomi}</label>
+                    <img src="./svg/Frame 6.svg" alt="">
+                    <img src="./svg/trash-svgrepo-com 1.svg" alt="">
+                </div>
+        `;
+    }
+}
+tasklarniKorsat(tasklar);
+
+function addTask(){
+    const yangiNomi=document.querySelector(".add__task__input").value
+    const yangiId= tasklar[tasklar.length - 1].id+1;
+
+    if(yangiNomi===""){
+        alert("Iltimos, TODO listingizni yozing!!");
+        return;
+    }
+    const yangiTask={
+        id: yangiId,
+        nomi: yangiNomi,
+    }
+
+    tasklar.push(yangiTask);
+    tasklarniKorsat(tasklar);
+}
+
+
+const dialog=document.getElementById("add__task__model");
+document.getElementById("fixed-btn").addEventListener("click", function(){
+    dialog.showModal();
+    document.querySelector(".add__task__input").value=""
+    
+})
+document.querySelector(".cancel__button").addEventListener("click" ,function(){
+    dialog.close();
+})
+document.querySelector(".apply__button").addEventListener("click", function(){
+    addTask();
+    dialog.close();
+})
         document.getElementById("night-btn").addEventListener("click", function () {
             document.querySelector("body").classList.toggle("body-bg");
             let matnlar = document.querySelectorAll(".main-text");
