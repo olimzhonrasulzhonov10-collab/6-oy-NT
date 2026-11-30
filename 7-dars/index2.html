@@ -76,7 +76,7 @@ body {
 .note-card input {
     width: 20px;
     height: 20px;
-    cursor: pointer;
+    /* cursor: pointer; */
 }
 .note-card label {
     flex: 1;
@@ -84,7 +84,7 @@ body {
     text-transform: uppercase;
     cursor: pointer;
 }
-.note-card input{
+.task-done{
     text-decoration: line-through;
     opacity: 0.5;
 }
@@ -106,7 +106,7 @@ body {
     width: 200px;
 }
 .modal__buttons__wrapper{
-    margin-top: 20px;
+    margin-top: 130px;
     display: flex;
     justify-content: space-between;
 }
@@ -149,18 +149,14 @@ body {
        
     </div>
     <dialog id="add__task__model">
-        <div class="title__input__wrappper">
             <span class="note__title">NEW NOTE</span>
+            <br>
             <input class="add__task__input" type="text" placeholder="Input your note. . . ">
-        </div>
-    </div>
 
-    <div>
         <div class="modal__buttons__wrapper">
             <button class="cancel__button">Cancel</button>
             <button class="apply__button">Apply</button>
         </div>
-    </div>
     </dialog>
 <button id="fixed-btn">
     <img src="./svg/Ellipse 3.png" alt="">
@@ -168,25 +164,27 @@ body {
 </button>
     <script>
         let tasklar=[
-            {id: 1, nomi:"Uxlash"},
-            {id: 2, nomi : "Dars qilish"},
-            {id: 3, nomi:"Ovqatlanish"}
+            {id: 1, nomi:"Uxlash", bajarilganmi: true},
+            {id: 2, nomi : "Dars qilish", bajarilganmi: false},
+            {id: 3, nomi:"Ovqatlanish", bajarilganmi: true}
         ]
 
        function tasklarniKorsat(royxat) {
-        const container = document.getElementById("note-cards");
-        container.innerHTML = "";
-        for (let task of royxat) {
-            container.innerHTML += `
-                <div class="note-card">
-                    <input type="checkbox">
-                    <label class="main-text">${task.nomi}</label>
-                    <img src="./svg/Frame 6.svg" alt="">
-                    <img src="./svg/trash-svgrepo-com 1.svg" alt="">
-                </div>
-        `;
+            const container = document.getElementById("note-cards");
+            container.innerHTML = "";
+            let index=0;
+            for (let task of royxat) {
+                container.innerHTML += `
+                    <div class="note-card">
+                        <input onchange="taskniOzgartir(${index})" type="checkbox" ${task.bajarilganmi ? "checked" : ""}>
+                        <label class="main-text ${task.bajarilganmi ? "task-done": ""}">${task.nomi}</label>
+                        <img src="./svg/Frame 6.svg" alt="">
+                        <button class="delete-btn" onclick="taskniOchir(${index})"><img src="./svg/trash-svgrepo-com 1.svg" alt=""></button>
+                    </div>
+            `
+            index++;
+        }
     }
-}
 tasklarniKorsat(tasklar);
 
 function addTask(){
@@ -220,6 +218,14 @@ document.querySelector(".apply__button").addEventListener("click", function(){
     addTask();
     dialog.close();
 })
+function taskniOzgartir(index){
+    tasklar[index].bajarilganmi=!tasklar[index].bajarilganmi;
+    tasklarniKorsat(tasklar);
+}
+function taskniOchir(index){
+    tasklar.splice(index, 1);
+    tasklarniKorsat(tasklar);
+}
         document.getElementById("night-btn").addEventListener("click", function () {
             document.querySelector("body").classList.toggle("body-bg");
             let matnlar = document.querySelectorAll(".main-text");
